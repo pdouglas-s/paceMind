@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /usuarios/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /historico_treinos/{treinoId} {
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly([
+            'data',
+            'distancia',
+            'tempo_total',
+            'velocidade_media',
+            'tipo_treino',
+            'percepcao_esforco',
+            'sentimento_pos_treino'
+          ])
+          && request.resource.data.data is timestamp
+          && request.resource.data.distancia is number
+          && request.resource.data.tempo_total is string
+          && request.resource.data.velocidade_media is number
+          && (
+            !('tipo_treino' in request.resource.data)
+            || request.resource.data.tipo_treino is string
+          )
+          && request.resource.data.percepcao_esforco is string
+          && request.resource.data.sentimento_pos_treino is string;
+
+        allow read, update, delete: if isOwner(userId);
+      }
+
+      match /historico_chat/{mensagemId} {
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly([
+            'role',
+            'texto',
+            'treino',
+            'created_at'
+          ])
+          && request.resource.data.role in ['user', 'assistant']
+          && request.resource.data.texto is string
+          && request.resource.data.created_at is timestamp
+          && (
+            !('treino' in request.resource.data)
+            || request.resource.data.treino == null
+            || request.resource.data.treino is map
+          );
+
+        allow read, update, delete: if isOwner(userId);
+      }
+    }
+  }
+}
