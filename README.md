@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PaceMind
 
-## Getting Started
+Aplicação web para acompanhamento de treinos em esteira com:
 
-First, run the development server:
+- autenticação Firebase;
+- histórico de treinos e chat no Firestore;
+- geração de treinos com Gemini;
+- execução guiada por blocos e registro de conclusão.
+
+## Requisitos
+
+- Node.js 20+
+- npm 10+
+
+## Executar localmente
+
+1. Instale as dependências:
+
+```bash
+npm install
+```
+
+2. Crie o arquivo de ambiente com base no exemplo:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Preencha as variáveis necessárias no `.env.local`.
+
+4. Suba o projeto:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Variáveis de ambiente
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Use as mesmas chaves listadas em `.env.example`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
+- `FIREBASE_PROJECT_ID`
+- `FIREBASE_CLIENT_EMAIL`
+- `FIREBASE_PRIVATE_KEY`
+- `GEMINI_API_KEY`
 
-## Learn More
+### Observação importante sobre `FIREBASE_PRIVATE_KEY`
 
-To learn more about Next.js, take a look at the following resources:
+No Vercel, informe a chave privada mantendo `\n` no valor (sem quebrar linha manualmente). O projeto já converte automaticamente `\n` para quebras reais em runtime.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Publicação no Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Acesse `vercel.com/new` e importe o repositório.
+2. Confirme o framework como **Next.js**.
+3. Em **Environment Variables**, adicione todas as variáveis do `.env.example`.
+4. Faça o deploy.
 
-## Deploy on Vercel
+## Comandos úteis
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+npm run start
+```
